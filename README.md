@@ -1,109 +1,55 @@
+# 🛡️ JAKSO Windows Maintenance Suite
 
-# 🛠️ ProtoDeus Boost — Windows Optimizer & Diagnostics
-
-**ProtoDeus Boost** es una aplicación de escritorio *premium* para Windows diseñada específicamente para el **diagnóstico avanzado de hardware** y la **optimización profunda del sistema**.
-
-Construida con una interfaz gráfica moderna en **Python + CustomTkinter**, la herramienta se empaqueta en un **único archivo ejecutable (`.exe`)** auto-elevado con **privilegios de administrador (UAC)** para garantizar un control total y directo sobre el rendimiento de tu PC.
+**JAKSO** es una suite integral de escritorio para **Windows 10 y Windows 11**, desarrollada en **Python y PySide6 (Qt 6.12)**, diseñada para centralizar el diagnóstico de hardware, el mantenimiento preventivo, la limpieza profunda, la auditoría de licencias y la optimización del rendimiento del sistema operativo en una interfaz moderna, fluida y libre de congelamientos.
 
 ---
 
-## 🎨 Diseño & Identidad Visual
+## 🎯 ¿Qué es y para qué sirve?
 
-* **Tema Premium:** Modo oscuro (*Dark Mode*) nativo con acentos vibrantes en **violeta** y **cyan** (`#7C3AED` / `#06B6D4`).
-* **Navegación Fluida:** Interfaz estructurada mediante una **sidebar izquierda estática** y un **panel dinámico de contenido** a la derecha.
-* **Feedback en Tiempo Real:** Animaciones de transición suaves, **barras de progreso dinámicas** para las tareas de limpieza y **logs detallados** de ejecución instantáneos.
+Con el uso diario, Windows acumula archivos temporales, cachés residuales de navegadores y actualizaciones, servicios innecesarios en segundo plano y entradas de inicio que degradan los tiempos de arranque y el consumo de memoria RAM. 
 
----
-
-## 🧩 Módulos y Funcionalidades
-
-### 1. 🖥️ Información del PC (`info_pc.py`)
-
-Mapeo exhaustivo de hardware en tiempo real utilizando consultas de bajo nivel a través de las librerías `WMI`, `psutil`, `GPUtil` y `py-cpuinfo`:
-
-* **Procesador (CPU):** Modelo exacto, núcleos/hilos, frecuencias (base/máxima) y **porcentaje de uso en tiempo real**.
-* **Memoria RAM:** Estado detallado (total, usada, libre), cantidad de **slots ocupados** y tipo de tecnología exacta (**DDR3, DDR4, DDR5, LPDDR**).
-* **Almacenamiento:** Identificación precisa de componentes (**SSD, M.2 NVMe, HDD**) y cálculo de espacio disponible por unidad.
-* **Gráficos (GPU):** Nombre exacto de la tarjeta, cantidad de **VRAM instalada**, versión del driver actual y resolución de pantalla activa.
-
-### 2. ⚡ Suite de Optimización (`optimizer.py`)
-
-Mantenimiento profundo mediante comandos nativos del sistema y **manipulación segura del registro** de Windows:
-
-* 🧹 **Limpieza del Sistema:** Vaciado de directorios temporales (`%TEMP%`, `Windows\Temp`, `Prefetch`), vaciado de papelera de reciclaje y eliminación de cachés críticas (miniaturas y fuentes).
-* 🌐 **Limpieza de Navegadores:** Remoción selectiva de archivos basura acumulados en **Chrome, Edge, Firefox y Brave**.
-* ⚙️ **Optimización de Registro & S.O.:** Depuración de claves huérfanas y reparación/saneamiento de la imagen del sistema a través de herramientas como `DISM`.
-* 💾 **Mantenimiento de Unidades:** Invocación del comando **TRIM nativo** para la optimización de **SSDs** y procesos de desfragmentación inteligente para **HDDs**.
-* 📉 **Gestión de RAM:** Optimización del consumo en segundo plano deshabilitando de forma segura servicios heredados de telemetría y precarga como **`SysMain` / `Superfetch**`.
-* 🚀 **Red y DNS:** Optimización avanzada de parámetros TCP/IP y vaciado inmediato de la caché DNS (`ipconfig /flushdns`).
-
-### 3. 🔧 Herramientas de Diagnóstico (`tools.py`)
-
-* 🌀 **Restablecimiento de Red:** Solución rápida a problemas de conectividad mediante la reinstalación de la pila TCP/IP y la renovación de la interfaz de red:
-```cmd
-netsh winsock reset && netsh int ip reset && ipconfig /flushdns
-
-```
-
-
-* 🔑 **Auditoría de Licencias (Estilo ShowKeysPlus):** Extracción directa de la clave de producto activa, claves OEM incrustadas en la placa base (**ACPI MSDM**) e identificación del canal de licenciamiento legítimo (**OEM, KMS, COA, Retail**).
+**JAKSO** unifica en una sola herramienta nativa todas las utilidades técnicas esenciales que normalmente requieren ejecutar múltiples comandos de consola, scripts dispersos o herramientas de terceros, garantizando operaciones seguras mediante puntos de restauración automáticos, copias de seguridad del registro y ejecución asíncrona en segundo plano.
 
 ---
 
-## 📁 Estructura del Repositorio
+## ✨ Características Principales
 
-```text
-ProtoDeus Boost/
-├── main.py              # Punto de entrada de la app, GUI principal y bypass de UAC
-├── info_pc.py           # Recolección y formateo de métricas de hardware
-├── optimizer.py         # Lógica interna y ejecución de subprocesos de optimización
-├── tools.py             # Herramientas de red y recuperación de claves de activación
-├── assets/
-│   └── icon.ico         # Identidad visual e icono incrustado del ejecutable
-├── requirements.txt     # Dependencias de Python necesarias para el entorno
-└── build.bat            # Script automatizado para compilación local con PyInstaller
+### 📊 Monitorización en Tiempo Real (`Inicio`)
+* Supervisión continua y no bloqueante del uso de **CPU**, **Memoria RAM**, **Almacenamiento principal (`C:`)** y **Procesos activos**.
+* Visualización directa de especificaciones clave del procesador, consumo de memoria y temperatura del sistema, junto con el estado de activación de Windows.
 
-```
+### 🧹 Mantenimiento Preventivo y Limpieza (`Mantenimiento`)
+* **Mantenimiento Rápido:** Crea un punto de restauración preventivo, depura archivos temporales (`%TEMP%`, `Windows\Temp`, `CrashDumps`, `INetCache`, miniaturas y residuos de Windows Update), aplica saneamiento seguro del registro (`HKCU` con respaldo `.reg` automático) y vacía la papelera de reciclaje sin errores de sistema.
+* **Mantenimiento Preventivo Completo:** Ejecuta de forma secuencial el punto de restauración, limpieza profunda, análisis y reparación de la imagen de Windows mediante **DISM** (`/ScanHealth` y `/RestoreHealth`) y verificación de integridad de archivos protegidos con **SFC** (`/scannow`).
+* **Limpieza y Restablecimiento de Navegadores:** Detecta automáticamente los perfiles instalados de **Google Chrome, Brave, Microsoft Edge, Opera, Opera GX y Mozilla Firefox**, permitiendo purgar caché web/shaders, cookies temporales e historial sin comprometer contraseñas ni extensiones sincronizadas.
+* **Herramientas Individuales:** Ejecución independiente y bajo demanda de cada módulo de limpieza o reparación.
 
----
+### 🔧 Herramientas Avanzadas de Diagnóstico (`Herramientas`)
+* **Diagnóstico de Licenciamiento (Windows + Office):** Identifica edición, compilación, estado de activación, canal (`Retail`, `OEM`, `Volume/KMS`), expiración y clave parcial tanto del sistema operativo Windows como de instalaciones de **Microsoft Office**.
+* **Optimización y Diagnóstico de Red:** Verifica latencia a Internet, resolución DNS, puerta de enlace activa y permite ejecutar acciones de reparación (`flushdns`, reinicio de Winsock, restablecimiento TCP/IP, liberación/renovación de IP y reinicio de adaptadores físicos).
+* **Diagnóstico de Batería:** Calcula el porcentaje de vida útil real (`1%` a `100%`), ciclos de carga acumulados, capacidad de diseño frente a capacidad actual (`mWh`), química y estado energético (con detección automática para equipos de escritorio sin batería).
 
-## 🛠️ Instalación y Compilación (Desarrolladores)
+### 🚀 Control de Arranque y Optimización de Memoria (`Inicio de Windows`)
+* **Gestor de Aplicaciones de Inicio:** Lista, habilita o deshabilita programas residentes configurados en el registro (`HKCU\Run` y `HKLM\Run`) para acelerar el arranque del sistema.
+* **Control de Inicio Rápido (`Hiberboot`):** Permite desactivar el apagado híbrido de Windows de forma silenciosa para garantizar apagados en frío reales y evitar conflictos de controladores o actualizaciones.
+* **Optimización de RAM (`Mejorar RAM`):** Deshabilita el servicio `SysMain` (Superfetch) y `EnablePrefetcher` en el registro para liberar memoria en espera y reducir lecturas innecesarias en unidades SSD.
 
-Si deseas clonar el proyecto para modificarlo o compilarlo de forma independiente por tu cuenta, sigue estos pasos:
-
-1. **Clonar el repositorio:**
-```bash
-git clone https://github.com/tu-usuario/ProtoDeus-Boost.git
-cd ProtoDeus-Boost
-
-```
-
-
-2. **Instalar el entorno de dependencias:**
-```bash
-pip install -r requirements.txt
-
-```
-
-
-3. **Compilar a un único archivo `.exe`:**
-Puedes utilizar el script automatizado `build.bat` o ejecutar directamente el comando de `PyInstaller` con los flags de elevación administrativa incluidos de fábrica:
-```bash
-pyinstaller --onefile --noconsole --uac-admin --icon=assets/icon.ico main.py
-
-```
-
-
-
-> 📦 **Resultado:** El binario final optimizado se guardará de forma automática en la carpeta `dist/`. Es completamente autónomo y está listo para usarse en cualquier máquina Windows sin necesidad de tener Python instalado.
+### 🖥️ Auditoría de Hardware y Trazabilidad (`Acerca de` e `Historial`)
+* **Inventario Detallado del Equipo:** Muestra placa base, modelo exacto, CPU, frecuencia, RAM (capacidad, velocidad y tipo), GPU, VRAM, direcciones MAC físicas y estado de unidades de almacenamiento, con exportación rápida al portapapeles.
+* **Historial y Auditoría Cronológica:** Registra cada tarea ejecutada por la suite con fecha, hora, duración, resultado (`OK`, `ADVERTENCIA`, `ERROR`) y detalle técnico, permitiendo exportar informes completos en formato `.txt`.
 
 ---
 
-## 🛑 Requisitos de Ejecución
+## ⚙️ Arquitectura y Tecnología
 
-* **Sistema Operativo:** Windows 10 o Windows 11 (Solo arquitecturas de **64 bits**).
-* **Privilegios Requeridos:** Requiere la confirmación explícita de la ventana de **Control de Cuentas de Usuario (UAC)** al iniciar. La elevación a **Administrador** es estrictamente mandatoria para poder interactuar con los servicios del sistema, modificar parámetros del registro y resetear los sockets de red.
+* **Lenguaje y Framework:** Python 3 + PySide6 (Qt 6.12 para Windows).
+* **Arquitectura Asíncrona:** Implementación de **Carga Diferida (Lazy Loading)** por vista y ejecución multi-hilo mediante `QThread` y señales Qt para mantener una interfaz fluida (`< 16 ms`) durante consultas WMI, PowerShell y operaciones de disco.
+* **Interfaz Adaptable:** Motor de estilos QSS personalizado con cambio instantáneo entre **Tema Oscuro** y **Tema Claro** desde la barra lateral.
+* **Distribución Nativa:** Empaquetado en binario ejecutable de 64 bits con privilegios UAC elevados e instalador profesional para Windows.
 
 ---
 
-> ⚠️ **Aviso de Seguridad:** *ProtoDeus Boost interactúa con configuraciones sensibles a bajo nivel del sistema operativo. Se recomienda guardar cualquier trabajo abierto antes de ejecutar las tareas de limpieza profunda o restablecimiento de interfaces.*
+## 📋 Requisitos del Sistema
+
+* **Sistema Operativo:** Windows 10 / Windows 11 (Arquitectura de 64 bits).
+* **Permisos:** Privilegios de Administrador (solicitados automáticamente al iniciar para tareas de mantenimiento, registro y servicios).
