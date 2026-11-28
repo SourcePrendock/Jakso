@@ -330,26 +330,7 @@ class MaintenancePage(QWidget):
         card_reg.clicked.connect(self._on_registry_health)
         tools_grid.addWidget(card_reg, 1, 1)
 
-        card_dism_scan = ActionCard(
-            "🩺 Comprobar Imagen Windows (DISM)",
-            "Ejecuta DISM /ScanHealth para comprobar si el almacén de componentes está dañado"
-        )
-        card_dism_scan.clicked.connect(self._on_dism_scan)
-        tools_grid.addWidget(card_dism_scan, 2, 0)
 
-        card_dism_restore = ActionCard(
-            "🩹 Reparar Imagen Windows (DISM)",
-            "Ejecuta DISM /RestoreHealth para reparar componentes dañados vía Windows Update"
-        )
-        card_dism_restore.clicked.connect(self._on_dism_restore)
-        tools_grid.addWidget(card_dism_restore, 2, 1)
-
-        card_sfc = ActionCard(
-            "🛡️ Reparar Archivos de Sistema (SFC)",
-            "Ejecuta sfc /scannow para reparar archivos protegidos de Windows dañados o ausentes"
-        )
-        card_sfc.clicked.connect(self._on_sfc_scan)
-        tools_grid.addWidget(card_sfc, 3, 0, 1, 2)
 
         layout.addLayout(tools_grid)
 
@@ -644,67 +625,3 @@ class MaintenancePage(QWidget):
                 "Registro Saneado",
                 f"Operación finalizada:\n\n• Elementos saneados: {fixed}\n• Errores: {errors}\n• Copia de seguridad guardada en:\n{bpath}"
             )
-
-    def _launch_external_cmd(self, title: str, command: str, log_name: str):
-        """Launch a system command in an external CMD window without blocking the UI."""
-        import subprocess
-        import ctypes
-
-        # Log to activity history
-        self.logger.log(
-            operation=log_name,
-            result="LANZADO",
-            detail=f"Consola externa iniciada: {command}"
-        )
-
-        # Build CMD command: set title, run the command, then keep window open via /k
-        cmd_args = f'/k "title {title} && {command}"'
-
-        try:
-            if is_admin():
-                # Already elevated: just open a new console window
-                subprocess.Popen(
-                    f'cmd.exe {cmd_args}',
-                    creationflags=subprocess.CREATE_NEW_CONSOLE,
-                    shell=True,
-                )
-            else:
-                # Request UAC elevation
-                ret = ctypes.windll.shell32.ShellExecuteW(
-                    None, "runas", "cmd.exe",
-                    cmd_args,
-                    None, 1
-                )
-                if ret <= 32:
-                    QMessageBox.warning(
-                        self, "Elevación Cancelada",
-                        f"No se pudo obtener permisos de Administrador para:\n{log_name}\n\n"
-                        "Esta operación requiere privilegios elevados."
-                    )
-                    return
-        except Exception as e:
-            QMessageBox.warning(
-                self, "Error al Lanzar Herramienta",
-                f"No se pudo iniciar la consola externa:\n{e}"
-            )
-
-    def _on_dism_scan(self):
-        self._launch_external_cmd(
-            title="Jakso - Comprobar Imagen Windows (DISM)",
-            command="DISM /Online /Cleanup-Image /ScanHealth",
-            log_name="DISM ScanHealth Individual",
-        )
-
-    def _on_dism_restore(self):
-        self._launch_external_cmd(
-            title="Jakso - Reparar Imagen Windows (DISM)",
-            command="DISM /Online /Cleanup-Image /RestoreHealth",
-            log_name="DISM RestoreHealth Individual",
-        )
-
-    def _on_sfc_scan(self):
-        self._launch_external_cmd(
-            title="Jakso - Reparar Archivos de Sistema (SFC)",
-            command="sfc /scannow",
-            log_name="SFC scannow Individual",
-        )

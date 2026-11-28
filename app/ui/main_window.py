@@ -30,6 +30,7 @@ class MainWindow(QMainWindow):
         self._pages = {}           # Instantiated pages
         self._page_classes = {}    # Lazy references
         self._current_page_id = ""
+        self._nav_generation = 0
         self._setup_window()
         self._setup_ui()
         self._register_pages()
@@ -107,20 +108,33 @@ class MainWindow(QMainWindow):
         return self._pages[page_id]
 
     def _show_page(self, page_id: str):
-        """Switch to the specified page. Instantiates lazily, calls on_show deferred."""
+        """Switch to the specified page with navigation generation guard."""
         if page_id == self._current_page_id:
             return
+
+        # Notify previous page that it is being hidden
+        prev_page = self._pages.get(self._current_page_id)
+        if prev_page is not None and hasattr(prev_page, 'on_hide'):
+            try:
+                prev_page.on_hide()
+            except Exception:
+                pass
 
         page = self._get_or_create_page(page_id)
         if page is None:
             return
 
+        self._nav_generation += 1
+        gen = self._nav_generation
         self._current_page_id = page_id
         self.stack.setCurrentWidget(page)
 
-        # Defer on_show so the page renders first, avoiding frozen UI
+        # Defer on_show only if user hasn't navigated away before the timer fires
         if hasattr(page, 'on_show'):
-            QTimer.singleShot(50, page.on_show)
+            def _safe_on_show():
+                if self._nav_generation == gen and self._current_page_id == page_id:
+                    page.on_show()
+            QTimer.singleShot(50, _safe_on_show)
 
     def navigate_to(self, page_id: str):
         """Public method to navigate to a page."""

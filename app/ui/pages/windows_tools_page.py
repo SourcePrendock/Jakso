@@ -30,12 +30,22 @@ from app.utils.activity_log import ActivityLog
 
 
 class _LicensingWorker(QObject):
-    done = Signal(dict, dict)  # (win_lic, office_lic)
+    done = Signal(int, object, object)  # (generation, win_lic, office_lic)
+
+    def __init__(self, generation: int):
+        super().__init__()
+        self.generation = generation
 
     def run(self):
-        win_lic = LicenseDetector.detect()
-        office_lic = OfficeDetector.detect()
-        self.done.emit(win_lic, office_lic)
+        try:
+            win_lic = LicenseDetector.detect()
+        except Exception:
+            win_lic = {}
+        try:
+            office_lic = OfficeDetector.detect()
+        except Exception:
+            office_lic = {}
+        self.done.emit(self.generation, win_lic, office_lic)
 
 
 class _NetworkDiagWorker(QObject):
@@ -63,6 +73,7 @@ class WindowsToolsPage(QWidget):
         self.logger = ActivityLog()
 
         self._lic_loaded = False
+        self._lic_generation = 0
         self._net_loaded = False
         self._bat_loaded = False
 
@@ -164,9 +175,9 @@ class WindowsToolsPage(QWidget):
 
         # Refresh action row
         btn_row = QHBoxLayout()
-        self.btn_refresh_lic = PrimaryButton("Actualizar Licenciamiento")
+        self.btn_refresh_lic = PrimaryButton("Analizar")
         self.btn_refresh_lic.clicked.connect(self._refresh_licensing_async)
-        self.lbl_lic_status = QLabel("")
+        self.lbl_lic_status = QLabel("Estado: Sin analizar — Presiona 'Analizar' para consultar las licencias de Windows y Office")
         self.lbl_lic_status.setProperty("class", "text-muted")
         btn_row.addWidget(self.btn_refresh_lic)
         btn_row.addWidget(self.lbl_lic_status)
@@ -178,20 +189,32 @@ class WindowsToolsPage(QWidget):
         return scroll
 
     def _refresh_licensing_async(self):
+        if self._lic_thread is not None and self._lic_thread.isRunning():
+            return
+        self._lic_generation += 1
+        gen = self._lic_generation
         self.btn_refresh_lic.setEnabled(False)
+        self.btn_refresh_lic.setText("Analizando...")
         self.lbl_lic_status.setText("Consultando licencias en segundo plano...")
-        self._lic_thread = QThread()
-        self._lic_worker = _LicensingWorker()
-        self._lic_worker.moveToThread(self._lic_thread)
-        self._lic_thread.started.connect(self._lic_worker.run)
-        self._lic_worker.done.connect(self._on_licensing_ready)
-        self._lic_worker.done.connect(self._lic_thread.quit)
-        self._lic_thread.start()
+        thread = QThread(self)
+        worker = _LicensingWorker(gen)
+        worker.moveToThread(thread)
+        thread.started.connect(worker.run)
+        worker.done.connect(self._on_licensing_ready)
+        worker.done.connect(thread.quit)
+        thread.finished.connect(worker.deleteLater)
+        thread.finished.connect(thread.deleteLater)
+        self._lic_thread = thread
+        self._lic_worker = worker
+        thread.start()
 
-    def _on_licensing_ready(self, win_lic: dict, off_lic: dict):
-        self._lic_loaded = True
+    def _on_licensing_ready(self, gen: int, win_lic: dict, off_lic: dict):
         self.btn_refresh_lic.setEnabled(True)
-        self.lbl_lic_status.setText("")
+        self.btn_refresh_lic.setText("Analizar")
+        if gen != self._lic_generation:
+            return
+        self._lic_loaded = True
+        self.lbl_lic_status.setText("Análisis completado.")
 
         # Windows
         self.row_lic_edition.set_value(win_lic.get("edition", "—"))
@@ -502,10 +525,16 @@ class WindowsToolsPage(QWidget):
     def _on_tab_changed(self, idx: int):
         self._load_tab_data(idx)
 
+    def on_hide(self):
+        """Invalidate pending licensing UI updates when leaving Herramientas."""
+        self._lic_generation += 1
+        if hasattr(self, "btn_refresh_lic"):
+            self.btn_refresh_lic.setEnabled(True)
+            self.btn_refresh_lic.setText("Analizar")
+
     def _load_tab_data(self, idx: int):
-        if idx == 0 and not self._lic_loaded:
-            self._refresh_licensing_async()
-        elif idx == 1 and not self._net_loaded:
+        # Tab 0 (Licenciamiento) no se analiza automáticamente; requiere clic en "Analizar".
+        if idx == 1 and not self._net_loaded:
             self._refresh_network_async()
         elif idx == 2 and not self._bat_loaded:
             self._refresh_battery_async()

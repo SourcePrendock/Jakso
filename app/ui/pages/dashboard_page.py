@@ -139,17 +139,11 @@ class DashboardPage(QWidget):
         btn_row = QHBoxLayout()
         btn_row.setSpacing(12)
 
-        self.btn_boost = PrimaryButton("🔧 Reparación Windows")
-        self.btn_boost.setToolTip("Lanza la suite completa de reparación del sistema: DISM, SFC, red y disco en una consola de PowerShell elevada")
-        self.btn_boost.setMinimumHeight(38)
-        self.btn_boost.clicked.connect(self._on_windows_repair)
-
         self.btn_maint = SuccessButton("🛡️ Mantenimiento Completo")
         self.btn_maint.setToolTip("Ejecuta reparación integral, limpieza profunda y diagnóstico")
         self.btn_maint.setMinimumHeight(38)
         self.btn_maint.clicked.connect(lambda: self.main_window and self.main_window.navigate_to("maintenance"))
 
-        btn_row.addWidget(self.btn_boost)
         btn_row.addWidget(self.btn_maint)
         btn_row.addStretch()
         left_box.addLayout(btn_row)
@@ -339,6 +333,7 @@ class DashboardPage(QWidget):
         brand_title_box.addWidget(lbl_b_name)
         brand_title_box.addWidget(lbl_b_sub)
         brand_head.addLayout(brand_title_box)
+        brand_head.addStretch()
         brand_layout.addLayout(brand_head)
 
         # Bullet highlights
@@ -463,6 +458,11 @@ class DashboardPage(QWidget):
             self.monitor_sparkline.set_color("#38BDF8")
 
         self._update_live_stats()
+
+    def on_hide(self):
+        """Pause live stats timer when leaving dashboard."""
+        if self.timer.isActive():
+            self.timer.stop()
 
     def on_show(self):
         """Called when this page is displayed."""
@@ -602,77 +602,3 @@ class DashboardPage(QWidget):
 
         if subtitle_parts:
             self.card_ram.set_subtitle(" ".join(subtitle_parts))
-
-    def _on_windows_repair(self):
-        """Launch the full Windows repair suite in an elevated PowerShell window (non-blocking)."""
-        import subprocess
-        import os
-
-        # Locate the PowerShell repair script bundled with Jakso (supports PyInstaller --onefile)
-        import sys
-        if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
-            script_path = os.path.join(sys._MEIPASS, "app", "maintenance", "repair_script.ps1")
-        else:
-            script_dir = os.path.dirname(os.path.abspath(__file__))
-            script_path = os.path.normpath(
-                os.path.join(script_dir, "..", "..", "maintenance", "repair_script.ps1")
-            )
-
-        if not os.path.isfile(script_path):
-            QMessageBox.warning(
-                self, "Error - Jakso",
-                f"No se encontró el script de reparación:\n{script_path}"
-            )
-            return
-
-        # Log to activity history
-        self.logger.log(
-            operation="Reparación Windows (Suite Completa)",
-            result="LANZADO",
-            detail="Consola de PowerShell elevada iniciada con 6 pasos de reparación."
-        )
-
-        # Build the PowerShell command to execute the script and stay open
-        ps_command = f'-NoExit -ExecutionPolicy Bypass -File "{script_path}"'
-
-        try:
-            if is_admin():
-                # Already elevated: launch PowerShell directly with a new console
-                subprocess.Popen(
-                    f'powershell.exe {ps_command}',
-                    creationflags=subprocess.CREATE_NEW_CONSOLE,
-                    shell=False,
-                )
-            else:
-                # Request UAC elevation via ShellExecuteW (Verb=runas)
-                import ctypes
-                ret = ctypes.windll.shell32.ShellExecuteW(
-                    None, "runas", "powershell.exe", ps_command, None, 1
-                )
-                if ret <= 32:
-                    QMessageBox.warning(
-                        self, "Elevación Cancelada - Jakso",
-                        "No se pudo obtener permisos de Administrador.\n"
-                        "La reparación de Windows requiere privilegios elevados."
-                    )
-                    return
-        except Exception as e:
-            QMessageBox.warning(
-                self, "Error al Lanzar Reparación",
-                f"No se pudo iniciar la consola de reparación:\n{e}"
-            )
-            return
-
-        QMessageBox.information(
-            self, "Reparación Iniciada - JAKSO",
-            "Se ha abierto una ventana de PowerShell con privilegios de Administrador.\n\n"
-            "La suite de reparación ejecutará 6 pasos en orden:\n"
-            "1. DISM CheckHealth\n"
-            "2. DISM ScanHealth\n"
-            "3. DISM RestoreHealth\n"
-            "4. SFC /scannow\n"
-            "5. Reset de red y DNS\n"
-            "6. CHKDSK (solo lectura)\n\n"
-            "La ventana permanecerá abierta al finalizar con un resumen completo.\n"
-            "Puedes seguir usando Jakso mientras tanto."
-        )
