@@ -221,5 +221,11 @@ El archivo `installer/jakso_installer.iss` compila el instalador formal para Win
 - **Sin telemetría ni publicidad.**
 - **Sin descargas adicionales durante la ejecución:** Todos los iconos, estilos y herramientas son locales e independientes.
 - **Protección contra daños:** Copias de seguridad automáticas antes de tocar el registro, comprobación de integridad en cada comando y protección de procesos críticos de Windows.
+
+## 📜 Licencia
+
+⚖️ Este proyecto (**Jakso Suite**) se distribuye bajo la **Licencia MIT**, autoría de **Daniel Venegas**.
+
+🔓 Puedes usar, copiar, modificar, fusionar, publicar, distribuir y/o sublicenciar el software libremente, siempre que se incluya el aviso de copyright y el texto completo de la licencia. Consulta el archivo **[LICENSE](LICENSE)** para ver los términos completos.
 - **Rendimiento real:** PC Boost interactúa con APIs de gestión de memoria del núcleo de Windows (`EmptyWorkingSet`), reportando valores fidedignos antes y después de cada optimización.
 
