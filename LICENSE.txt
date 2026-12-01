@@ -1,21 +1,36 @@
-MIT License
+ACUERDO DE LICENCIA DE SOFTWARE PROPIETARIO Y CÓDIGO DISPONIBLE (SOURCE-AVAILABLE)
+Software: Jakso
+Titular de los Derechos de Autor: Prendock
+Copyright (c) 2026 Prendock. Todos los derechos reservados.
 
-Copyright (c) 2026 Prendock
+1. OBJETO Y ALCANCE
+El presente Acuerdo de Licencia ("Licencia") rige el acceso, visualización, descarga y uso del código fuente, archivos de configuración, recursos gráficos, scripts de compilación, instaladores y binarios ejecutables correspondientes al software denominado "Jakso" (en adelante, el "Software"), alojado en el repositorio oficial de SourcePrendock.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+2. CONCESIÓN DE DERECHOS LIMITADOS (SOLO VISUALIZACIÓN Y USO PERSONAL)
+El Titular otorga al usuario una licencia limitada, revocable, no exclusiva, intransferible y no sublicenciable para:
+a) Acceder y leer el código fuente del Software directamente a través de su repositorio público con fines exclusivamente educativos, de auditoría técnica, evaluación o estudio personal.
+b) Descargar y ejecutar las versiones oficiales compiladas del Software únicamente para uso personal y no comercial en equipos propios.
+c) Realizar bifurcaciones ("forks") dentro de la plataforma GitHub exclusivamente con fines de estudio o para proponer mejoras al repositorio oficial mediante "Pull Requests", las cuales pasarán a ser propiedad del Titular en caso de ser aceptadas.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+3. RESTRICCIONES EXPRESAS Y PROHIBICIONES
+Salvo autorización previa, expresa y por escrito de Prendock, queda estrictamente prohibido:
+a) Uso Comercial y Venta: Vender, revender, alquilar, arrendar, licenciar, sublicenciar, monetizar o explotar comercialmente el Software, su código fuente o cualquier obra derivada, ya sea de forma independiente o integrada dentro de otro producto o paquete de software.
+b) Prestación de Servicios de Pago: Utilizar el Software como herramienta para prestar servicios comerciales a terceros (incluyendo, sin limitación, soporte técnico remunerado, mantenimiento de equipos, consultoría, hosting o servicios gestionados) cuyo valor derive total o parcialmente de las funcionalidades del Software.
+c) Redistribución y Compilación: Distribuir, publicar, alojar o poner a disposición de terceros copias del código fuente, versiones modificadas o ejecutables compilados fuera de los canales oficiales autorizados por Prendock.
+d) Eliminación de Avisos: Suprimir, alterar u ocultar cualquier aviso de derechos de autor, marca, logotipo o referencia a esta Licencia contenida en el código fuente, en la interfaz gráfica o en la documentación del Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+4. PROPIEDAD INTELECTUAL
+El Software no es de dominio público ni constituye software libre u "Open Source". Prendock conserva en todo momento la titularidad exclusiva de todos los derechos de propiedad intelectual, derechos de autor, secretos comerciales, marcas y demás derechos sobre el Software y cualquier copia o modificación del mismo. Ninguna disposición de esta Licencia transfiere propiedad alguna al usuario.
+
+5. EXCLUSIÓN DE GARANTÍAS
+EL SOFTWARE SE PROPORCIONA "TAL CUAL" ("AS IS") Y "SEGÚN DISPONIBILIDAD", SIN GARANTÍAS DE NINGÚN TIPO, YA SEAN EXPRESAS, IMPLÍCITAS O LEGALES, INCLUYENDO, A TÍTULO ENUNCIATIVO PERO NO LIMITATIVO, GARANTÍAS IMPLÍCITAS DE COMERCIABILIDAD, IDONEIDAD PARA UN PROPÓSITO PARTICULAR, EXACTITUD DE DIAGNÓSTICOS O AUSENCIA DE ERRORES. EL USUARIO ASUME TODO EL RIESGO DERIVADO DE LA EJECUCIÓN DEL SOFTWARE EN SU SISTEMA OPERATIVO.
+
+6. LIMITACIÓN DE RESPONSABILIDAD
+DADO QUE EL SOFTWARE REALIZA OPERACIONES DE MANTENIMIENTO, LIMPIEZA DE ARCHIVOS Y MODIFICACIÓN DE PARÁMETROS DEL SISTEMA OPERATIVO (INCLUYENDO HERRAMIENTAS COMO DISM, SFC Y GESTIÓN DE INICIO), EN NINGÚN CASO EL TITULAR DE LOS DERECHOS DE AUTOR SERÁ RESPONSABLE POR DAÑOS DIRECTOS, INDIRECTOS, INCIDENTALES, ESPECIALES, EJEMPLARES O CONSECUENTES (INCLUYENDO PÉRDIDA DE DATOS, FALLOS DEL SISTEMA, INTERRUPCIÓN DEL NEGOCIO O DAÑOS AL HARDWARE) QUE SURJAN DEL USO O DE LA IMPOSIBILIDAD DE USAR EL SOFTWARE, INCLUSO SI SE HUBIERA ADVERTIDO DE LA POSIBILIDAD DE TALES DAÑOS.
+
+7. TERMINACIÓN
+Esta Licencia permanecerá vigente hasta su terminación. Los derechos otorgados en virtud de la Sección 2 se revocarán de forma automática y sin necesidad de notificación previa si el usuario incumple cualquiera de los términos o restricciones aquí establecidos. Tras la terminación, el usuario deberá destruir todas las copias del Software que obren en su poder.
+
+8. CONTACTO Y LICENCIAS COMERCIALES
+Para solicitar permisos especiales, acuerdos de distribución o licencias de uso comercial, comuníquese directamente con el titular a través de los canales oficiales publicados en el repositorio de SourcePrendock.
+
