@@ -21,8 +21,6 @@ Este proyecto se publica bajo una licencia personalizada que equilibra el aprend
 * 🚫 **Uso comercial prohibido:** Queda estrictamente prohibida su venta, alquiler, distribución monetizada o incorporación en productos/servicios comerciales sin la autorización expresa y por escrito del autor.
 * 🏷️ **Atribución obligatoria:** Toda copia o mejora compartida debe conservar los créditos originales de **Daniel Venegas / Prendock**, el enlace a este repositorio y estas mismas condiciones de licencia.
 
-Consulta el archivo **[LICENSE](LICENSE)** para leer los términos legales completos.
-
 ---
 
 ## 🛡️ Descripción General
