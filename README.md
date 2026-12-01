@@ -8,6 +8,23 @@
 
 ---
 
+
+
+## 📜 Licencia
+
+🔒 **Licencia de Código Disponible No Comercial (Source-Available Non-Commercial)** — Copyright © 2026 **Daniel Venegas (Prendock)**.
+
+Este proyecto se publica bajo una licencia personalizada que equilibra el aprendizaje abierto con la protección comercial de la obra:
+
+* 👀 **Código visible y estudiable:** Cualquier persona puede ver, descargar, auditar y estudiar el código fuente libremente.
+* 💻 **Uso personal y educativo permitido:** Puedes usar y modificar el software en tus propios equipos o con fines de aprendizaje sin costo alguno.
+* 🚫 **Uso comercial prohibido:** Queda estrictamente prohibida su venta, alquiler, distribución monetizada o incorporación en productos/servicios comerciales sin la autorización expresa y por escrito del autor.
+* 🏷️ **Atribución obligatoria:** Toda copia o mejora compartida debe conservar los créditos originales de **Daniel Venegas / Prendock**, el enlace a este repositorio y estas mismas condiciones de licencia.
+
+Consulta el archivo **[LICENSE](LICENSE)** para leer los términos legales completos.
+
+---
+
 ## 🛡️ Descripción General
 
 **JAKSO (Jakso Windows Maintenance Suite)** es una aplicación de escritorio nativa diseñada para administradores de sistemas, entusiastas y usuarios que requieren un control riguroso, seguro y profesional del rendimiento y la integridad de su sistema operativo Windows (10 y 11).
